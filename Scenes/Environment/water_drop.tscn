@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://caf5b8b443snr"]
+
+[ext_resource type="Shader" uid="uid://df875get13rky" path="res://Shader/water.gdshader" id="1_3gnyy"]
+[ext_resource type="Texture2D" uid="uid://do1s3crjpnu51" path="res://Assets/Art/Cave/WaterDrop.png" id="1_a7gqc"]
+[ext_resource type="Script" uid="uid://cardnicyrwux0" path="res://Scenes/water_drop.gd" id="1_kkpwa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cn2a5"]
+shader = ExtResource("1_3gnyy")
+
+[node name="WaterDrop" type="RigidBody2D" unique_id=1708353087]
+material = SubResource("ShaderMaterial_cn2a5")
+use_parent_material = true
+script = ExtResource("1_kkpwa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805287004]
+use_parent_material = true
+texture = ExtResource("1_a7gqc")

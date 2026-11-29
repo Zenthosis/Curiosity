@@ -118,3 +118,5 @@ texture = ExtResource("1_75hc7")
 [node name="Ladder9" type="Sprite2D" parent="Ladder1/Ladder2/Ladder3/Ladder4/Ladder5/Ladder6/Ladder7/Ladder8" unique_id=2092378680 groups=["sprites"]]
 position = Vector2(0, 10)
 texture = ExtResource("3_cve4p")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

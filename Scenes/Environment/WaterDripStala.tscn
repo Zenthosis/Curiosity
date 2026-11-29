@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bt180k2k3ll0p"]
+
+[ext_resource type="Texture2D" uid="uid://ff12tlpqonkl" path="res://Assets/Art/Cave/WaterDripStala.png" id="2_1qvgm"]
+[ext_resource type="Material" uid="uid://crli075ohjbum" path="res://Resources/opaque_shader.tres" id="2_6e1p1"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_88pay"]
+diffuse_texture = ExtResource("2_1qvgm")
+
+[node name="WaterDripStala" type="Node2D" unique_id=525543784]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452055994]
+light_mask = 0
+y_sort_enabled = true
+material = ExtResource("2_6e1p1")
+texture = SubResource("CanvasTexture_88pay")

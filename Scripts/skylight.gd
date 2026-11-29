@@ -4,7 +4,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_on_animation_player_animation_finished("")
+	_on_animation_player_animation_finished("light_idle")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

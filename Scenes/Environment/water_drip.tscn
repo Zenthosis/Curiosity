@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://bvprbmkxywnog"]
+
+[ext_resource type="Script" uid="uid://l6vtmb3rhnlq" path="res://Scripts/water_drip.gd" id="1_jasol"]
+[ext_resource type="Texture2D" uid="uid://dmusg21hgcsrj" path="res://Assets/Art/Cave/WaterDrip-Sheet.png" id="1_y1ha6"]
+[ext_resource type="Shader" uid="uid://df875get13rky" path="res://Shader/water.gdshader" id="2_ce502"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ce502"]
+shader = ExtResource("2_ce502")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jasol"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry6mx"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce502"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1mwa"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c1ql"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qut4"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(60, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u60k"]
+atlas = ExtResource("1_y1ha6")
+region = Rect2(75, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ti8w2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jasol")
+}],
+"loop": 1,
+"name": &"water_drip_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry6mx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce502")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1mwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c1ql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qut4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u60k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry6mx")
+}],
+"loop": 0,
+"name": &"water_dripping",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_ce502"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_c1mwa"]
+resource_name = "water_dripping"
+length = 0.75
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_instantiate_drop"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8c1ql"]
+_data = {
+&"RESET": SubResource("Animation_ce502"),
+&"water_dripping": SubResource("Animation_c1mwa")
+}
+
+[node name="WaterDrip" type="Node2D" unique_id=381281193]
+material = SubResource("ShaderMaterial_ce502")
+script = ExtResource("1_jasol")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1455452579]
+use_parent_material = true
+sprite_frames = SubResource("SpriteFrames_ti8w2")
+animation = &"water_dripping"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=563374875]
+libraries/ = SubResource("AnimationLibrary_8c1ql")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=13774088]
+position = Vector2(0, 4.5)
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
