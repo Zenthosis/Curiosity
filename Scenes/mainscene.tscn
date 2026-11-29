@@ -380,7 +380,7 @@ script = ExtResource("2_okbyl")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1422212837]
 stream = ExtResource("1_8ngks")
-volume_db = -10.0
+volume_db = -28.73
 
 [node name="ObjectCam" type="Camera2D" parent="." unique_id=1710511851]
 zoom = Vector2(3.5, 3.5)

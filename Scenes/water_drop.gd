@@ -15,6 +15,8 @@ func _on_area_2d_area_entered(_area: Area2D) -> void:
 	linear_velocity = Vector2(0,0)
 	animation_player.play("ripple")
 
-
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+func _on_water_audio_2d_finished() -> void:
 	queue_free()
+
+#func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	#queue_free()
