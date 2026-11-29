@@ -2,8 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://b8y5p0p6ankkd" path="res://Shader/opaque_material.gdshader" id="1_eshts"]
 [ext_resource type="Material" uid="uid://crli075ohjbum" path="res://Resources/opaque_shader.tres" id="1_ivu5j"]
-[ext_resource type="Texture2D" uid="uid://dtu3mpgup3ca8" path="res://Assets/Art/Cave/Column/cavecolumn.png" id="2_eshts"]
-[ext_resource type="Texture2D" uid="uid://b1756yhinel2e" path="res://Assets/Art/Cave/Column/cavecolumn_normal.png" id="3_ivu5j"]
+[ext_resource type="Texture2D" uid="uid://dtu3mpgup3ca8" path="res://Assets/Art/Environment/Walls/Column/cavecolumn.png" id="2_eshts"]
+[ext_resource type="Texture2D" uid="uid://b1756yhinel2e" path="res://Assets/Art/Environment/Walls/Column/cavecolumn_normal.png" id="3_ivu5j"]
 [ext_resource type="PackedScene" uid="uid://oyqpfhkfpkjh" path="res://Scenes/Commons/opaque_property.tscn" id="5_eshts"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ivu5j"]

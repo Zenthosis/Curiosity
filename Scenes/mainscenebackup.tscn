@@ -2,7 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://c3jlk8idqrsf7" path="res://Assets/SFX/Curiosity.mp3" id="1_3bihi"]
 [ext_resource type="Script" uid="uid://l5khdgu53ssg" path="res://Scripts/music_player.gd" id="2_orq0q"]
-[ext_resource type="Texture2D" uid="uid://cbw1hd7217s20" path="res://Assets/Art/Cave/cave_tile_map.png" id="3_fa28g"]
+[ext_resource type="Texture2D" uid="uid://cbw1hd7217s20" path="res://Assets/Art/Environment/cave_tile_map.png" id="3_fa28g"]
 [ext_resource type="PackedScene" uid="uid://dar77lwwwycb0" path="res://Scenes/Environment/cave_column.tscn" id="4_x68f1"]
 [ext_resource type="PackedScene" uid="uid://dfkbj6buo8q8a" path="res://Scenes/Environment/cave_wall_1.tscn" id="5_p3p1x"]
 [ext_resource type="PackedScene" uid="uid://cc8so6d1uujs4" path="res://Scenes/Environment/cave_wall_end.tscn" id="6_rled7"]

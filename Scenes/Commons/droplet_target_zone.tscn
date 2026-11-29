@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bh0ys0t88lbta"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6cama"]
+resource_local_to_scene = true
+height = 64.0
+
+[node name="QueueFreeingZone" type="Node2D" unique_id=1697301140]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=223575787]
+collision_layer = 4096
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=573649874]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_6cama")

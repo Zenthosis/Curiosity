@@ -75,14 +75,14 @@ func _on_dialogue_triggered() -> void:
 
 
 func _dialogic_timeline_starter() -> void:
-	print_debug("timelinestarted")
+	#print_debug("timelinestarted")
 	change_boy_input_mode(false)
 	change_boy_interact_mode(false)
 	change_boy_move_mode(false)
 
 func _dialogic_timeline_ender() -> void:
-	print_debug("timeline ended")
-	print_debug(obj_interact_type)
+	#print_debug("timeline ended")
+	#print_debug(obj_interact_type)
 	match obj_interact_type:
 		Constants.InteractTypes.DIALOGUE_ONLY:
 			await get_tree().create_timer(0.5).timeout
@@ -95,10 +95,10 @@ func _dialogic_timeline_ender() -> void:
 			change_boy_input_mode(true)
 			change_boy_move_mode(true)
 		Constants.InteractTypes.REGION_TRIGGER: #or Constants.InteractTypes.DIALOGUE_AND_CUTSCENE:
-			print_debug("region trigger")
-			print_debug("awaiting sequence finish signal")
+			#print_debug("region trigger")
+			#print_debug("awaiting sequence finish signal")
 			await cutscene_player.sequence_finished
-			print("sequence_finished_received")
+			#print("sequence_finished_received")
 			boy._set_cutscene_mode(false)
 
 		
@@ -116,15 +116,15 @@ func _dialogic_timeline_ender() -> void:
 	#boy._can_input(true)
 
 func change_boy_input_mode(inputabool: bool):
-	print_debug("input mode: ",inputabool)
+	#print_debug("input mode: ",inputabool)
 	boy._can_input(inputabool)
 
 func change_boy_move_mode(movabool: bool):
-	print_debug("move mode: ",movabool)
+	#print_debug("move mode: ",movabool)
 	boy._can_move(movabool)
 	
 func change_boy_interact_mode(interactabool: bool):
-	print_debug("interact mode: ",interactabool)
+	#print_debug("interact mode: ",interactabool)
 	boy._can_interact(interactabool)
 	
 func _on_camera_switch_triggered():

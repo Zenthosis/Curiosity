@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://ch15cbpjljdx7" path="res://Scripts/gm_helper.gd" id="1_76hng"]
 [ext_resource type="PackedScene" uid="uid://fqjfhtu76elw" path="res://Scenes/inventory.tscn" id="1_xxieg"]
 [ext_resource type="Script" uid="uid://dmdqtvtnvsmoo" path="res://Scripts/cutscene_player.gd" id="2_okbyl"]
-[ext_resource type="Texture2D" uid="uid://cbw1hd7217s20" path="res://Assets/Art/Cave/cave_tile_map.png" id="3_c5s60"]
+[ext_resource type="Texture2D" uid="uid://cbw1hd7217s20" path="res://Assets/Art/Environment/cave_tile_map.png" id="3_c5s60"]
 [ext_resource type="PackedScene" uid="uid://cc8so6d1uujs4" path="res://Scenes/Environment/cave_wall_end.tscn" id="5_gjgc6"]
 [ext_resource type="PackedScene" uid="uid://dar77lwwwycb0" path="res://Scenes/Environment/cave_column.tscn" id="5_lqdhn"]
 [ext_resource type="PackedScene" uid="uid://duxrc0xp16ttj" path="res://Scenes/Environment/cave_wall_2.tscn" id="7_bvpmc"]
@@ -26,18 +26,18 @@
 [ext_resource type="PackedScene" uid="uid://k2k0neo10xcs" path="res://Scenes/Interactables/Pickups/torch_pickup.tscn" id="17_3swae"]
 [ext_resource type="PackedScene" uid="uid://cnhg7yyl8o42p" path="res://Scenes/torn_ladder.tscn" id="17_tf7l5"]
 [ext_resource type="PackedScene" uid="uid://sxo6w6nhperd" path="res://Scenes/Interactables/hidden_msg_1.tscn" id="18_3swae"]
-[ext_resource type="Texture2D" uid="uid://bjd8ty86a8fca" path="res://Assets/Art/Cave/cave_boundary_map.png" id="18_fwdu2"]
-[ext_resource type="Texture2D" uid="uid://cknkcpj4dbdfx" path="res://Assets/Art/Cave/cave_water_layer.png" id="18_mp7gq"]
+[ext_resource type="Texture2D" uid="uid://bjd8ty86a8fca" path="res://Assets/Art/Environment/cave_boundary_map.png" id="18_fwdu2"]
+[ext_resource type="Texture2D" uid="uid://cknkcpj4dbdfx" path="res://Assets/Art/Environment/Water/cave_water_layer.png" id="18_mp7gq"]
 [ext_resource type="PackedScene" uid="uid://bt180k2k3ll0p" path="res://Scenes/Environment/WaterDripStala.tscn" id="21_kpw6h"]
-[ext_resource type="Script" uid="uid://o6lql3xqqjs1" path="res://Scenes/water_audio_2d.gd" id="22_c35lc"]
-[ext_resource type="AudioStream" uid="uid://kturb06yh1lc" path="res://Assets/SFX/water-drip.ogg" id="22_xdmf7"]
-[ext_resource type="Texture2D" uid="uid://c85htv0qexjpg" path="res://Assets/Art/Cave/PlaceholderMarkers/waterfall.png" id="24_rgu87"]
+[ext_resource type="PackedScene" uid="uid://bh0ys0t88lbta" path="res://Scenes/Commons/droplet_target_zone.tscn" id="23_t2n44"]
+[ext_resource type="Texture2D" uid="uid://c85htv0qexjpg" path="res://Assets/Art/Environment/PlaceholderMarkers/waterfall.png" id="24_rgu87"]
 [ext_resource type="PackedScene" uid="uid://y07jtw4esukn" path="res://Scenes/purple_light.tscn" id="25_rgu87"]
 [ext_resource type="Texture2D" uid="uid://bycsx3n5u4b1e" path="res://Assets/Art/skeleton_arm.png" id="29_qkhv8"]
 [ext_resource type="PackedScene" uid="uid://dhi1au42tv5gn" path="res://Scenes/Interactables/minetrack_hint.tscn" id="29_xodc5"]
 [ext_resource type="PackedScene" uid="uid://bunu205nsdx00" path="res://Scenes/Interactables/Pickups/mcguffin_pickup.tscn" id="30_j1a25"]
 [ext_resource type="PackedScene" uid="uid://cmoy0nht5i8x3" path="res://Scenes/Commons/trigger_region.tscn" id="32_okbyl"]
 [ext_resource type="PackedScene" uid="uid://bvprbmkxywnog" path="res://Scenes/Environment/water_drip.tscn" id="38_m7b6h"]
+[ext_resource type="PackedScene" uid="uid://ipdx0kk74n6v" path="res://Scenes/water_audio_2d.tscn" id="38_t2n44"]
 
 [sub_resource type="Animation" id="Animation_3swae"]
 resource_name = "xxx"
@@ -357,6 +357,11 @@ shader = ExtResource("7_xbg07")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m7b6h"]
 resource_local_to_scene = true
+radius = 29.0
+height = 150.00006
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t2n44"]
+resource_local_to_scene = true
 radius = 8.0
 height = 39.999996
 
@@ -388,6 +393,7 @@ target_object = NodePath("../Environment/RegionTriggers/MineCartRegion")
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1635593577]
 
 [node name="Inventory" parent="UILayer" unique_id=1298701664 instance=ExtResource("1_xxieg")]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_top = 0.0
@@ -437,13 +443,32 @@ tile_map_data = PackedByteArray("AADY/+H/AAAAAAAAAQDf/+P/AAAAAAAAAQDk/+H/AAAAAAA
 tile_set = SubResource("TileSet_t5qfc")
 
 [node name="CaveCeilingLayer" type="TileMapLayer" parent="Environment" unique_id=676969490]
-tile_map_data = PackedByteArray("AADd/9P/AAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AADd/9P/AAAAAAAAAQDg/9b/AAAAAAAAARDb/9X/AAAAAAAAAQA=")
 tile_set = SubResource("TileSet_fwdu2")
 
-[node name="WaterDrip" parent="Environment" unique_id=381281193 instance=ExtResource("38_m7b6h")]
+[node name="WaterDrips" type="Node2D" parent="Environment" unique_id=201806674]
+position = Vector2(-551.5, -633)
+
+[node name="WaterDrip1" parent="Environment/WaterDrips" unique_id=381281193 instance=ExtResource("38_m7b6h")]
 z_index = 2
 material = SubResource("ShaderMaterial_m7b6h")
-position = Vector2(-551.5, -633)
+
+[node name="WaterDrip2" parent="Environment/WaterDrips" unique_id=344438340 instance=ExtResource("38_m7b6h")]
+z_index = 2
+material = SubResource("ShaderMaterial_m7b6h")
+position = Vector2(47, 48.5)
+
+[node name="WaterDrip3" parent="Environment/WaterDrips" unique_id=1939327083 instance=ExtResource("38_m7b6h")]
+z_index = 2
+material = SubResource("ShaderMaterial_m7b6h")
+position = Vector2(-32, 32.5)
+
+[node name="DropletTargetZone" parent="Environment/WaterDrips" unique_id=1697301140 instance=ExtResource("23_t2n44")]
+position = Vector2(-7.5, 156)
+
+[node name="CollisionShape2D" parent="Environment/WaterDrips/DropletTargetZone/Area2D" parent_id_path=PackedInt32Array(1697301140, 223575787) index="0" unique_id=573649874]
+position = Vector2(17, 7)
+shape = SubResource("CapsuleShape2D_m7b6h")
 
 [node name="Player" type="Node" parent="Environment" unique_id=1839120810]
 
@@ -509,7 +534,8 @@ position = Vector2(1115, 168)
 [node name="Misc" type="Node" parent="Environment" unique_id=1649471098]
 
 [node name="Waterfall" type="Sprite2D" parent="Environment" unique_id=1072101624]
-position = Vector2(-990, -611.00006)
+z_index = 2
+position = Vector2(-756, -542)
 scale = Vector2(0.22928993, 0.20195314)
 texture = ExtResource("24_rgu87")
 
@@ -522,7 +548,7 @@ position = Vector2(1105, 97)
 visible = false
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/MineCartRegion/interactive_property/InteractionArea2D" index="0" unique_id=718742415]
-shape = SubResource("CapsuleShape2D_m7b6h")
+shape = SubResource("CapsuleShape2D_t2n44")
 
 [node name="detectionArea2D" parent="Environment/RegionTriggers/MineCartRegion" index="1" unique_id=942763582]
 visible = false
@@ -531,13 +557,10 @@ visible = false
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_okbyl")
 
-[node name="WaterAudio2D" type="AudioStreamPlayer2D" parent="Environment/RegionTriggers" unique_id=1472084409]
+[node name="WaterAudio2D" parent="Environment/RegionTriggers" unique_id=97054023 instance=ExtResource("38_t2n44")]
 position = Vector2(-403, -423)
-stream = ExtResource("22_xdmf7")
-volume_db = 4.232
-max_distance = 500.0
-script = ExtResource("22_c35lc")
 
+[editable path="Environment/WaterDrips/DropletTargetZone"]
 [editable path="Environment/RegionTriggers/MineCartRegion"]
 [editable path="Environment/RegionTriggers/MineCartRegion/interactive_property"]
 [editable path="Environment/RegionTriggers/MineCartRegion/detectionArea2D"]

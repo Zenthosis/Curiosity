@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	await get_tree().create_timer(randi_range(5,10)).timeout
 	animation_player.play("water_dripping")
-	print("drip")
+	#print("drip")
 
 func _instantiate_drop() -> void:
 	water_drop = Constants.water_drop_scene.instantiate()

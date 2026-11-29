@@ -1,17 +1,175 @@
 [gd_scene format=3 uid="uid://caf5b8b443snr"]
 
 [ext_resource type="Shader" uid="uid://df875get13rky" path="res://Shader/water.gdshader" id="1_3gnyy"]
-[ext_resource type="Texture2D" uid="uid://do1s3crjpnu51" path="res://Assets/Art/Cave/WaterDrop.png" id="1_a7gqc"]
+[ext_resource type="Texture2D" uid="uid://do1s3crjpnu51" path="res://Assets/Art/Environment/Water/WaterDrop.png" id="1_a7gqc"]
 [ext_resource type="Script" uid="uid://cardnicyrwux0" path="res://Scenes/water_drop.gd" id="1_kkpwa"]
+[ext_resource type="Texture2D" uid="uid://c5txw76p4a6j8" path="res://Assets/Art/Environment/Water/WaterRipple-Sheet.png" id="4_cn2a5"]
+[ext_resource type="PackedScene" uid="uid://ipdx0kk74n6v" path="res://Scenes/water_audio_2d.tscn" id="5_byye5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cn2a5"]
 shader = ExtResource("1_3gnyy")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_byye5"]
+atlas = ExtResource("4_cn2a5")
+region = Rect2(0, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxwhh"]
+atlas = ExtResource("4_cn2a5")
+region = Rect2(31, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocg5m"]
+atlas = ExtResource("4_cn2a5")
+region = Rect2(62, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdiyg"]
+atlas = ExtResource("4_cn2a5")
+region = Rect2(93, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhqnl"]
+atlas = ExtResource("4_cn2a5")
+region = Rect2(124, 0, 31, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6cama"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byye5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxwhh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocg5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdiyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhqnl")
+}],
+"loop": 1,
+"name": &"ripple",
+"speed": 7.0
+}]
+
+[sub_resource type="Animation" id="Animation_xyfml"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RippleSprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RippleSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_wlpli"]
+resource_name = "ripple"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RippleSprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1e-05),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RippleSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14285715, 0.2857143, 0.42857146, 0.5714286),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DropSprite")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WaterAudio2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_play_drop_audio"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_keell"]
+_data = {
+&"RESET": SubResource("Animation_xyfml"),
+&"ripple": SubResource("Animation_wlpli")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5qfc"]
+size = Vector2(3, 5)
+
 [node name="WaterDrop" type="RigidBody2D" unique_id=1708353087]
 material = SubResource("ShaderMaterial_cn2a5")
 use_parent_material = true
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_kkpwa")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805287004]
+[node name="DropSprite" type="Sprite2D" parent="." unique_id=805287004]
 use_parent_material = true
 texture = ExtResource("1_a7gqc")
+
+[node name="RippleSprite" type="AnimatedSprite2D" parent="." unique_id=856141938]
+visible = false
+sprite_frames = SubResource("SpriteFrames_6cama")
+animation = &"ripple"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=270718649]
+libraries/ = SubResource("AnimationLibrary_keell")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1785459408]
+collision_layer = 4096
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1618364585]
+shape = SubResource("RectangleShape2D_t5qfc")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=616813856]
+
+[node name="WaterAudio2D" parent="." unique_id=97054023 instance=ExtResource("5_byye5")]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

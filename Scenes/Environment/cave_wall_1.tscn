@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dfkbj6buo8q8a"]
 
-[ext_resource type="Texture2D" uid="uid://fglnl1fhc67e" path="res://Assets/Art/Cave/Walls/cave_wall.png" id="1_02alt"]
+[ext_resource type="Texture2D" uid="uid://fglnl1fhc67e" path="res://Assets/Art/Environment/Walls/cave_wall.png" id="1_02alt"]
 [ext_resource type="Material" uid="uid://crli075ohjbum" path="res://Resources/opaque_shader.tres" id="1_66ig6"]
-[ext_resource type="Texture2D" uid="uid://wj423qsey0af" path="res://Assets/Art/Cave/Walls/cave_wall_normal.png" id="2_02alt"]
+[ext_resource type="Texture2D" uid="uid://wj423qsey0af" path="res://Assets/Art/Environment/Walls/cave_wall_normal.png" id="2_02alt"]
 [ext_resource type="PackedScene" uid="uid://oyqpfhkfpkjh" path="res://Scenes/Commons/opaque_property.tscn" id="4_i21k2"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_35td5"]

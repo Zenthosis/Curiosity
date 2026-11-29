@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dwfkqj4vstlbr"]
 
-[ext_resource type="Texture2D" uid="uid://dtu3mpgup3ca8" path="res://Assets/Art/Cave/Column/cavecolumn.png" id="2_otd1s"]
-[ext_resource type="Texture2D" uid="uid://b1756yhinel2e" path="res://Assets/Art/Cave/Column/cavecolumn_normal.png" id="3_bu8b6"]
+[ext_resource type="Texture2D" uid="uid://dtu3mpgup3ca8" path="res://Assets/Art/Environment/Walls/Column/cavecolumn.png" id="2_otd1s"]
+[ext_resource type="Texture2D" uid="uid://b1756yhinel2e" path="res://Assets/Art/Environment/Walls/Column/cavecolumn_normal.png" id="3_bu8b6"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_s6idi"]
 diffuse_texture = ExtResource("2_otd1s")
