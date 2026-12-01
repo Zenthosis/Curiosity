@@ -629,3 +629,6 @@ scale = Vector2(2.2, 1)
 shape = SubResource("CapsuleShape2D_2sglr")
 
 [node name="ItemContainer" type="Node2D" parent="." unique_id=181722764]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1630091184]
+current = true

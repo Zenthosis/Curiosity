@@ -6,6 +6,7 @@ extends Node
 @onready var ui_inventory: Node = get_tree().get_root().get_node("World/UILayer/Inventory")
 @onready var trans_cam: Camera2D = get_tree().get_root().get_node("World/TransitionCam")
 
+@onready var water_drips: Node2D = get_tree().get_root().get_node("World/Environment/WaterDrips")
 
 @export var hidden_objects_visible: bool = false
 @export var secret_objects_visible: bool = false
@@ -33,6 +34,7 @@ func _fast_forward(enabled: bool):
 
 func _ready() -> void:
 	await get_tree().process_frame
+	water_drips.process_mode = Node.PROCESS_MODE_DISABLED #quick and dirty fix
 	Inventory._set_player(boy)
 	boy.dialogue_triggered.connect(_on_dialogue_triggered)
 	boy.inventory_triggered.connect(_on_inventory_triggered)
@@ -47,7 +49,12 @@ func _ready() -> void:
 	#INTRO CUTSCENE
 	_fast_forward(true)        
 	trigger_cutscene("Intro1")
-	
+
+## Quick and dirty enabling water dripping after intro cutscene finishes, called from Dialogic
+## May re-use this if I need to enable other environmental audio cues
+func enable_water_drips() -> void:
+	water_drips.process_mode = Node.PROCESS_MODE_INHERIT
+
 func trigger_cutscene(cutscene_id:String):
 	boy._set_cutscene_mode(true)
 	cutscene_player.play(cutscene_id)

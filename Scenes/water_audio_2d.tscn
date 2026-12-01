@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://ipdx0kk74n6v"]
 
-[ext_resource type="AudioStream" uid="uid://kturb06yh1lc" path="res://Assets/SFX/water-drip.ogg" id="1_4xyeu"]
+[ext_resource type="AudioStream" uid="uid://brlj275eottaa" path="res://Assets/SFX/Cave_Drops_05.wav" id="1_4xyeu"]
 [ext_resource type="Script" uid="uid://o6lql3xqqjs1" path="res://Scenes/water_audio_2d.gd" id="2_v2p81"]
 
 [node name="WaterAudio2D" type="AudioStreamPlayer2D" unique_id=97054023]
 stream = ExtResource("1_4xyeu")
 volume_db = 4.232
 max_distance = 500.0
+attenuation = 2.4622886
+max_polyphony = 3
 script = ExtResource("2_v2p81")

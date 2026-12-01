@@ -560,6 +560,11 @@ shape = SubResource("CapsuleShape2D_okbyl")
 [node name="WaterAudio2D" parent="Environment/RegionTriggers" unique_id=97054023 instance=ExtResource("38_t2n44")]
 position = Vector2(-403, -423)
 
+[node name="PurpleLight2" parent="Environment" unique_id=1206470010 instance=ExtResource("25_rgu87")]
+texture_filter = 1
+position = Vector2(-522, -448)
+scale = Vector2(7.6, 7.6)
+
 [editable path="Environment/WaterDrips/DropletTargetZone"]
 [editable path="Environment/RegionTriggers/MineCartRegion"]
 [editable path="Environment/RegionTriggers/MineCartRegion/interactive_property"]
