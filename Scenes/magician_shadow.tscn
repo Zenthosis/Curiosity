@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dxdvn8e8msi5u"]
+
+[ext_resource type="Texture2D" uid="uid://dhedt28rpwedq" path="res://Assets/Art/Environment/MagicLair/magician_shadow.png" id="1_ipbq5"]
+
+[node name="MagicianShadow" type="Node2D" unique_id=290648569]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2144494330]
+texture = ExtResource("1_ipbq5")

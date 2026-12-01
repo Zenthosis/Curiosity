@@ -6,10 +6,10 @@
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1613452027]
 color = Color(0.53333336, 0, 1, 0.3882353)
-energy = 4.58
+energy = 3.0
 range_item_cull_mask = 7
 shadow_enabled = true
 shadow_item_cull_mask = 7
 texture = ExtResource("1_l6ixh")
-texture_scale = 2.72
+texture_scale = 3.0
 height = 365.0
