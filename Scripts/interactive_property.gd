@@ -15,6 +15,7 @@ extends Node
 @export var repeat_type: Constants.RepeatTypes
 
 var col_poly_2d: CollisionPolygon2D
+var anim_player: AnimationPlayer
 var q_mark: Node2D
 var i_circle: Node2D
 var light_below_object: bool = true
@@ -83,6 +84,7 @@ func _ready() -> void:
 	## Only accesses the object's collision properties if it's a SECRET_PHASE InteractType
 	if light_type == Constants.LightTypes.SECRET_PHASE:
 		col_poly_2d = $"../CollisionPolygon2D"
+		anim_player = $"../AnimationPlayer"
 
 ## Handles when object's detection area is entered
 func _on_detection_area_2d_area_entered(_area: Area2D) -> void:
@@ -91,12 +93,17 @@ func _on_detection_area_2d_area_entered(_area: Area2D) -> void:
 	## Monitoring set to false after current frame so player stops moving properly (or else they will keep moving through the region)
 	if interact_type == Constants.InteractTypes.REGION_TRIGGER:
 		detection_area_2d.set_deferred("monitoring",false)
+	## Toggles the SECRET_PHASE object's phase in/phase out animation
+	if light_type == Constants.LightTypes.SECRET_PHASE:
+			anim_player.play("solid to phaseable")
+			
 	#print_debug (target_object," found by ", area)
 
 ## Handles when object's detection area is exited
 func _on_detection_area_2d_area_exited(_area: Area2D) -> void:
 	object_found.emit(target_object, false)
-	#print_debug (target_object," lost")
+	if light_type == Constants.LightTypes.SECRET_PHASE:
+		anim_player.play_backwards("solid to phaseable")
 
 ## Toggles the object's detection area's monitoring based on the active light, signal from GameManager (may need to tweak this) 
 func _on_objects_revealed(tool_light_type: Constants.LightTypes, revealed: bool):
@@ -107,7 +114,6 @@ func _on_objects_revealed(tool_light_type: Constants.LightTypes, revealed: bool)
 		Constants.LightTypes.SECRET:
 			if light_type == Constants.LightTypes.SECRET or light_type == Constants.LightTypes.HIDDEN or light_type == Constants.LightTypes.SECRET_PHASE:
 				detection_area_2d.monitoring = revealed
-				#print_debug("secret revealed")
 			
 			
 

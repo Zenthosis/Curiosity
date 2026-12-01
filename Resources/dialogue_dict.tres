@@ -17,6 +17,9 @@ dialog_dict = Dictionary[String, String]({
 "SecretRock": "SecretRock",
 "SecretTorch": "SecretTorch",
 "Torch": "torch",
-"TornLadder": "TornLadder"
+"TornLadder": "TornLadder",
+"WaterDropHintRegion": "WaterDropHintRegion",
+"WaterDropHintRegion2": "WaterDropHintRegion2",
+"WaterDropRegion": "WaterDropRegion"
 })
 metadata/_custom_type_script = "uid://bhoar68hcieev"

@@ -1,0 +1,8 @@
+do GameManager.trigger_cutscene("WaterDropHintRegionAudio")
+[wait time="0.1"]
+Nicky: Huh?
+[wait time="2.5"]
+do GameManager.trigger_cutscene("WaterDropHintRegionAudio")
+[wait time="0.1"]
+Nicky: There it is again!
+do GameManager.trigger_cutscene("WaterDropHintRegionMovement")

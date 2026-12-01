@@ -9,6 +9,7 @@ extends CharacterBody2D
 @export var direction: Vector2
 @export var direction_input: Vector2 
 @export var direction_facing: Vector2 #= Vector2(1, 0)
+@export var target_pos: Vector2
 
 signal dialogue_triggered(object_ID: String)
 signal inventory_triggered
@@ -61,6 +62,8 @@ func get_input():
 		if Input.is_action_just_pressed("inv_scroll_up"):
 			Inventory.scroll_inventory(-1)
 
+
+
 ## Handles character behaviour during cutscenes. 
 ## By default, inputs and interactions not allowed. Movement allowed in case cutscenes move the player.
 func _set_cutscene_mode(scene_bool):
@@ -68,7 +71,14 @@ func _set_cutscene_mode(scene_bool):
 	_can_move(true)
 	_can_input(!scene_bool)
 	_can_interact(!scene_bool)
-	
+
+## Called by cutscene_player
+func _on_cutscene_movement(target_pos_received: Vector2):
+		target_pos = Vector2.ZERO
+		if cutscene_mode == true:
+			target_pos = target_pos_received
+
+
 ## Toggles player's ability to give input
 func _can_input(inputabool: bool):
 		can_input = inputabool
@@ -120,7 +130,18 @@ func _physics_process(_delta: float) -> void:
 		speed = 0
 	elif can_move == true:
 		speed = base_speed
-		
+		## Cutscecne movement
+	if cutscene_mode == true and target_pos != Vector2.ZERO:
+		#print(target_pos - global_position)
+		if global_position.distance_to(target_pos) >= 5:
+			direction = (target_pos - global_position).normalized()
+			direction_facing = direction
+			velocity = direction * speed
+		else:
+			velocity = Vector2(0,0)
+			print("target reached")
+			target_pos = Vector2(0,0)
+	
 	animation_handler() ## handle animations
 	get_input() ## Run get_input every physics frame
 	move_and_slide() 

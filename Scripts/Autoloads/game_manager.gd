@@ -7,10 +7,12 @@ extends Node
 @onready var trans_cam: Camera2D = get_tree().get_root().get_node("World/TransitionCam")
 
 @onready var water_drips: Node2D = get_tree().get_root().get_node("World/Environment/WaterDrips")
+@onready var water_drop_hint: Node2D = get_tree().get_root().get_node("World/Environment/RegionTriggers/WaterDropHintRegion/WaterHintAudio2D")
 
 @export var hidden_objects_visible: bool = false
 @export var secret_objects_visible: bool = false
 @export var dialog_dict: Resource = preload("res://Resources/dialogue_dict.tres")
+
 
 var hidden_light_on: bool = false
 var secret_light_on: bool = false
@@ -51,9 +53,10 @@ func _ready() -> void:
 	trigger_cutscene("Intro1")
 
 ## Quick and dirty enabling water dripping after intro cutscene finishes, called from Dialogic
-## May re-use this if I need to enable other environmental audio cues
+## May re-use this if I need to enable other environmental audio cues, make a group for directional audio cues etc
 func enable_water_drips() -> void:
 	water_drips.process_mode = Node.PROCESS_MODE_INHERIT
+
 
 func trigger_cutscene(cutscene_id:String):
 	boy._set_cutscene_mode(true)

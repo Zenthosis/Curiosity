@@ -47,6 +47,10 @@ directories/dtl_directory={
 "SecretMessage": "res://Dialogue/Timelines/SecretMessage.dtl",
 "SecretTorch": "res://Dialogue/Timelines/SecretTorch.dtl",
 "TornLadder": "res://Dialogue/Timelines/TornLadder.dtl",
+"WaterDropHintRegion": "res://Dialogue/Timelines/WaterDropHintRegion.dtl",
+"WaterDropHintRegion1": "res://Dialogue/Timelines/WaterDropHintRegion1.dtl",
+"WaterDropHintRegion2": "res://Dialogue/Timelines/WaterDropHintRegion2.dtl",
+"WaterDropRegion": "res://Dialogue/Timelines/WaterDropRegion.dtl",
 "torch": "res://Dialogue/Timelines/Torch.dtl"
 }
 layout/style_directory={
