@@ -45,6 +45,8 @@ directories/dtl_directory={
 "MineCartRegion": "res://Dialogue/Timelines/MineCartRegion.dtl",
 "MinetrackHint": "res://Dialogue/Timelines/MinetrackHint.dtl",
 "SecretMessage": "res://Dialogue/Timelines/SecretMessage.dtl",
+"SecretRock": "res://Dialogue/Timelines/SecretRock.dtl",
+"SecretRockRegion": "res://Dialogue/Timelines/SecretRockRegion.dtl",
 "SecretTorch": "res://Dialogue/Timelines/SecretTorch.dtl",
 "TornLadder": "res://Dialogue/Timelines/TornLadder.dtl",
 "WaterDropHintRegion": "res://Dialogue/Timelines/WaterDropHintRegion.dtl",

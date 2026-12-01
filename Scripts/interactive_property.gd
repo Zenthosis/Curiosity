@@ -93,6 +93,7 @@ func _on_detection_area_2d_area_entered(_area: Area2D) -> void:
 	## Monitoring set to false after current frame so player stops moving properly (or else they will keep moving through the region)
 	if interact_type == Constants.InteractTypes.REGION_TRIGGER:
 		detection_area_2d.set_deferred("monitoring",false)
+		detection_area_2d.set_deferred("monitorable",false)
 	## Toggles the SECRET_PHASE object's phase in/phase out animation
 	if light_type == Constants.LightTypes.SECRET_PHASE:
 			anim_player.play("solid to phaseable")

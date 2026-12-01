@@ -12,6 +12,11 @@ light_mode = 2
 diffuse_texture = ExtResource("2_g4bd4")
 normal_texture = ExtResource("2_k7cwg")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4bd4"]
+resource_local_to_scene = true
+radius = 8.0
+height = 39.999996
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_csml2"]
 radius = 8.0
 height = 44.0
@@ -32,10 +37,13 @@ flip_v = true
 light_type = 1
 
 [node name="NotifMarker2D" parent="interactive_property" index="0" unique_id=758833783]
-position = Vector2(-38, -45)
+position = Vector2(22, -82)
 
 [node name="InteractionArea2D" parent="interactive_property" index="1" unique_id=64458683]
-position = Vector2(-14, 12)
+position = Vector2(-15, 5)
+
+[node name="CollisionShape2D" parent="interactive_property/InteractionArea2D" index="0" unique_id=718742415]
+shape = SubResource("CapsuleShape2D_g4bd4")
 
 [node name="detectionArea2D" parent="." unique_id=942763582 instance=ExtResource("3_5vhbk")]
 position = Vector2(0, -60)

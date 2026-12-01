@@ -110,16 +110,20 @@ func _dialogic_timeline_ender() -> void:
 			await cutscene_player.sequence_finished
 			#print("sequence_finished_received")
 			boy._set_cutscene_mode(false)
-
 		
 	if obj_repeat_type == Constants.RepeatTypes.ONESHOT:
+		#print (obj_repeat_type)
 		interact_object.get_node("detectionArea2D").monitoring = false
+		#print ("monitoring false")
 		#change_boy_input_mode(false)
 		#change_boy_interact_mode(false)
 		#change_boy_move_mode(false)
+		#print ("about to clear interprop")
 		await get_tree().create_timer(2.5).timeout
 		interact_object.get_node("interactive_property").queue_free()
-		#change_boy_input_mode(true)
+		#print ("interprop cleared")
+
+#change_boy_input_mode(true)
 		#change_boy_interact_mode(true)
 		#change_boy_move_mode(true)
 		
