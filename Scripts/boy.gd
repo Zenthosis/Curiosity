@@ -13,7 +13,7 @@ extends CharacterBody2D
 
 signal dialogue_triggered(object_ID: String)
 signal inventory_triggered
-signal camera_switch_triggered
+#signal camera_switch_triggered
 
 @export var can_input: bool = true
 @export var can_move: bool = true
@@ -26,6 +26,7 @@ var cutscene_mode: bool = false
 
 func _ready():
 	Inventory.in_hand_switched.connect(_on_in_hand_switched)
+	GameManager.boy = self
 
 ## Handles input
 func get_input():

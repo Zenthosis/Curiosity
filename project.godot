@@ -42,6 +42,7 @@ directories/dtl_directory={
 "McGuffin": "res://Dialogue/Timelines/McGuffin.dtl",
 "MineCartRegion": "res://Dialogue/Timelines/MineCartRegion.dtl",
 "MinetrackHint": "res://Dialogue/Timelines/MinetrackHint.dtl",
+"MonsterRegionTemporary": "res://Dialogue/Timelines/MonsterRegionTemporary.dtl",
 "SecretMessage": "res://Dialogue/Timelines/SecretMessage.dtl",
 "SecretRock": "res://Dialogue/Timelines/SecretRock.dtl",
 "SecretRockRegion": "res://Dialogue/Timelines/SecretRockRegion.dtl",

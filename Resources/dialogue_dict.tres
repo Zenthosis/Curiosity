@@ -14,6 +14,7 @@ dialog_dict = Dictionary[String, String]({
 "McGuffin": "McGuffin",
 "MineCartRegion": "MineCartRegion",
 "MinetrackHint": "MinetrackHint",
+"MonsterRegionTemporary": "MonsterRegionTemporary",
 "SecretRock": "SecretRock",
 "SecretRockRegion": "SecretRockRegion",
 "SecretTorch": "SecretTorch",

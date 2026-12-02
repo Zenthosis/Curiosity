@@ -1,17 +1,17 @@
 extends Node
 
-@onready var boy: CharacterBody2D = get_tree().get_root().get_node("World/Environment/Boy")
-@onready var cutscene_player: AnimationPlayer = get_tree().get_root().get_node("World/CutscenePlayer")
-@onready var current_light: Node2D
+@onready var boy: CharacterBody2D # now set in boy script
+@onready var cutscene_player: AnimationPlayer # now set in cutscene player script
 @onready var ui_inventory: Node = get_tree().get_root().get_node("World/UILayer/Inventory")
-@onready var trans_cam: Camera2D = get_tree().get_root().get_node("World/TransitionCam")
+#@onready var trans_cam: Camera2D = get_tree().get_root().get_node("World/TransitionCam")
 
+@onready var current_light: Node2D
 @onready var water_drips: Node2D = get_tree().get_root().get_node("World/Environment/WaterDrips")
 @onready var water_drop_hint: Node2D = get_tree().get_root().get_node("World/Environment/RegionTriggers/WaterDropHintRegion/WaterHintAudio2D")
 
 @export var hidden_objects_visible: bool = false
 @export var secret_objects_visible: bool = false
-@export var dialog_dict: Resource = preload("res://Resources/dialogue_dict.tres")
+@export var dialog_dict: Resource = Constants.dialog_dictionary
 
 
 var hidden_light_on: bool = false
@@ -23,7 +23,6 @@ var obj_interact_type: Constants.InteractTypes
 var obj_repeat_type: Constants.RepeatTypes
 
 signal objects_revealed(reveal_type: String, visible: bool)
-#signal light_position_sent(torch_position: Vector2)
 signal pickup_anim_finished()
 
 func _fast_forward(enabled: bool):
@@ -43,7 +42,7 @@ func _ready() -> void:
 	Dialogic.timeline_started.connect(_dialogic_timeline_starter)
 	Dialogic.timeline_ended.connect(_dialogic_timeline_ender)
 	
-	boy.camera_switch_triggered.connect(_on_camera_switch_triggered)
+	#boy.camera_switch_triggered.connect(_on_camera_switch_triggered)
 	
 	for interactive in get_tree().get_nodes_in_group("interactives"):
 		connect_interactive(interactive)
@@ -141,8 +140,8 @@ func change_boy_interact_mode(interactabool: bool):
 	#print_debug("interact mode: ",interactabool)
 	boy._can_interact(interactabool)
 	
-func _on_camera_switch_triggered():
-	trans_cam.switch_camera(Vector2(0,0), 1.5)
+#func _on_camera_switch_triggered():
+	#trans_cam.switch_camera(Vector2(0,0), 1.5)
 	
 func _on_inventory_triggered() -> void:
 	ui_inventory.visible = !ui_inventory.visible

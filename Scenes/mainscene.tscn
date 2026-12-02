@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://ipdx0kk74n6v" path="res://Scenes/water_audio_2d.tscn" id="38_t2n44"]
 [ext_resource type="Texture2D" uid="uid://3ihsprwuq6ms" path="res://Assets/Art/Environment/MagicLair/SpecialFlameAftermath.png" id="39_jijtd"]
 [ext_resource type="PackedScene" uid="uid://dxdvn8e8msi5u" path="res://Scenes/magician_shadow.tscn" id="40_jijtd"]
+[ext_resource type="PackedScene" uid="uid://ceh7teyetbbeu" path="res://Scenes/Monster/question_mark_monster.tscn" id="41_s0kuw"]
 
 [sub_resource type="Animation" id="Animation_3swae"]
 resource_name = "xxx"
@@ -259,8 +260,122 @@ tracks/4/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_s0kuw"]
+resource_name = "MonsterRegionTemporary"
+length = 9.0
+step = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionCam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [Vector2(0, 0), 2.0],
+"method": &"switch_camera"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameManagerHelper")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TransitionCam:target_object")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1e-05),
+"update": 1,
+"values": [Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":false,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(212, -348),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":Resource("res://Scenes/Monster/eye.gd"))
+]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CutscenePlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_sequence"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Environment/QuestionMarkMonster:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1e-05),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8bb11"]
+resource_name = "MonsterRegionTemporary2"
+length = 3.5
+step = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Environment/QuestionMarkMonster")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_stop_idle"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CutscenePlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_sequence"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_1bo1k"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Environment/QuestionMarkMonster:process_mode")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_m7b6h"]
 resource_name = "WaterDropHintRegionAudio"
@@ -391,6 +506,8 @@ _data = {
 &"Intro2": SubResource("Animation_76hng"),
 &"Intro3": SubResource("Animation_hkskg"),
 &"MineCartRegion": SubResource("Animation_vamgo"),
+&"MonsterRegionTemporary": SubResource("Animation_s0kuw"),
+&"MonsterRegionTemporary2": SubResource("Animation_8bb11"),
 &"RESET": SubResource("Animation_1bo1k"),
 &"WaterDropHintRegionAudio": SubResource("Animation_m7b6h"),
 &"WaterDropHintRegionMovement": SubResource("Animation_t2n44"),
@@ -483,12 +600,12 @@ sources/0 = SubResource("TileSetScenesCollectionSource_m7b6h")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m7b6h"]
 shader = ExtResource("7_xbg07")
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jijtd"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s0kuw"]
 resource_local_to_scene = true
 radius = 29.0
 height = 150.00006
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s0kuw"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8bb11"]
 resource_local_to_scene = true
 radius = 8.0
 height = 39.999996
@@ -497,25 +614,30 @@ height = 39.999996
 radius = 31.0
 height = 62.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8bb11"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hb8vy"]
 resource_local_to_scene = true
 radius = 8.0
 height = 39.999996
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_hb8vy"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_wpqw8"]
 resource_local_to_scene = true
 radius = 14.56022
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wpqw8"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_epgqu"]
 resource_local_to_scene = true
 radius = 8.0
 height = 39.999996
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_epgqu"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_rxjd0"]
 resource_local_to_scene = true
 radius = 8.554994
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rxjd0"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5au8b"]
+resource_local_to_scene = true
+radius = 8.0
+height = 39.999996
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1kwc2"]
 resource_local_to_scene = true
 radius = 8.0
 height = 39.999996
@@ -536,9 +658,10 @@ volume_db = -80.0
 [node name="ObjectCam" type="Camera2D" parent="." unique_id=1710511851]
 zoom = Vector2(3.5, 3.5)
 
-[node name="TransitionCam" type="Camera2D" parent="." unique_id=1017544962]
+[node name="TransitionCam" type="Camera2D" parent="." unique_id=1017544962 node_paths=PackedStringArray("target_object")]
 zoom = Vector2(3.5, 3.5)
 script = ExtResource("12_1bo1k")
+target_object = NodePath("")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1635593577]
 
@@ -560,6 +683,7 @@ grow_vertical = 1
 y_sort_enabled = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Environment" unique_id=1666463175]
+visible = false
 color = Color(0.11764706, 0.10980392, 0.16078432, 1)
 
 [node name="TileMaps" type="Node" parent="Environment" unique_id=1027983460]
@@ -571,7 +695,7 @@ tile_set = SubResource("TileSet_p00ao")
 
 [node name="CaveBodyLayer" type="TileMapLayer" parent="Environment" unique_id=1633179502]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAABAPr/AAAAAAAAAhAZAPn/AAAAAAAAAgDz/wQABAAAAAAAAQD5//f/AAAAAAAABAAiAPf/AAAAAAAABAAEAOX/AAAAAAAAAQAXAOX/AAAAAAAAARAcAOf/AAAAAAAAARD+/+f/AAAAAAAAAQALAOT/AAAAAAAAAwAPAOT/AAAAAAAAAwD6/+n/AAAAAAAAAQAgAOr/AAAAAAAAARAjAAYABAAAAAAABAAlAAYABAAAAAAABAATAPn/AAAAAAAAARAGAPn/AAAAAAAAAQDr//z/AAAAAAAAAhDw//f/AAAAAAAABBAhAO3/AAAAAAAAAgAgAPH/AAAAAAAAAgD2/+z/AAAAAAAAAgD3//D/AAAAAAAAAgD6/+//AAAAAAAAAgD7/+3/AAAAAAAAAhDy/+P/AAAAAAAAAgDt/9n/AAAAAAAAAgDv/9//AAAAAAAAAgDQ/+r/AAAAAAAAAgDQ/9f/AAAAAAAAAgDP/9r/AAAAAAAAAgDW/9b/AAAAAAAAAgDd/9X/AAAAAAAAAgDl/9b/AAAAAAAAAgDZ/9b/AAAAAAAAAhDh/9b/AAAAAAAAAhDp/9b/AAAAAAAAAhDS/9b/AAAAAAAAAhDM/+f/AAAAAAAAAhDL/93/AAAAAAAAAhDn//X/AAAAAAAAAgDU/wEABAAAAAAAAgDe//n/AQAAAAAAAgDn//P/AAAAAAAABADV//r/AAAAAAAABAD5/yEAAAAAAAAAAgD5/ykAAAAAAAAAAgD6/zAAAAAAAAAAAgD7/xcAAAAAAAAABAD9/x4AAAAAAAAAAgABADMAAAAAAAAABAACABYABAAAAAAAAwALABUABAAAAAAAAwANADUAAAAAAAAABAAUABYABAAAAAAAAwAZADMAAAAAAAAABAAcABoAAAAAAAAAAgAfABsAAAAAAAAAAgAhADIAAAAAAAAAAgAkABoAAAAAAAAAAgAlAC0AAAAAAAAAAgDV/xYAAAAAAAAABADm/xYABAAAAAAAAgAuAPf/AAAAAAAABAA4APj/AAAAAAAABABAAAUABAAAAAAABABCAAUABAAAAAAABABEAAUABAAAAAAABABFAAUABAAAAAAABABFAAYABAAAAAAABQBHAAUABAAAAAAABABLAAEABAAAAAAAAwA=")
+tile_map_data = PackedByteArray("AAABAPr/AAAAAAAAAhAZAPn/AAAAAAAAAgDz/wQABAAAAAAAAQD5//f/AAAAAAAABAAiAPf/AAAAAAAABAAEAOX/AAAAAAAAAQAXAOX/AAAAAAAAARAcAOf/AAAAAAAAARD+/+f/AAAAAAAAAQALAOT/AAAAAAAAAwAPAOT/AAAAAAAAAwD6/+n/AAAAAAAAAQAgAOr/AAAAAAAAARAjAAYABAAAAAAABAAlAAYABAAAAAAABAATAPn/AAAAAAAAARAGAPn/AAAAAAAAAQDr//z/AAAAAAAAAhDw//f/AAAAAAAABBAhAO3/AAAAAAAAAgAgAPH/AAAAAAAAAgDy/+P/AAAAAAAAAgDt/9n/AAAAAAAAAgDv/9//AAAAAAAAAgDQ/+r/AAAAAAAAAgDQ/9f/AAAAAAAAAgDP/9r/AAAAAAAAAgDW/9b/AAAAAAAAAgDd/9X/AAAAAAAAAgDl/9b/AAAAAAAAAgDZ/9b/AAAAAAAAAhDh/9b/AAAAAAAAAhDp/9b/AAAAAAAAAhDS/9b/AAAAAAAAAhDM/+f/AAAAAAAAAhDL/93/AAAAAAAAAhDn//X/AAAAAAAAAgDU/wEABAAAAAAAAgDe//n/AQAAAAAAAgDn//P/AAAAAAAABADV//r/AAAAAAAABAD5/yEAAAAAAAAAAgD5/ykAAAAAAAAAAgD6/zAAAAAAAAAAAgD7/xcAAAAAAAAABAD9/x4AAAAAAAAAAgABADMAAAAAAAAABAACABYABAAAAAAAAwALABUABAAAAAAAAwANADUAAAAAAAAABAAUABYABAAAAAAAAwAZADMAAAAAAAAABAAcABoAAAAAAAAAAgAfABsAAAAAAAAAAgAhADIAAAAAAAAAAgAkABoAAAAAAAAAAgAlAC0AAAAAAAAAAgDV/xYAAAAAAAAABADm/xYABAAAAAAAAgAuAPf/AAAAAAAABAA4APj/AAAAAAAABABAAAUABAAAAAAABABCAAUABAAAAAAABABEAAUABAAAAAAABABFAAUABAAAAAAABABFAAYABAAAAAAABQBHAAUABAAAAAAABABLAAEABAAAAAAAAwABANL/AAAAAAAAAgACANb/AAAAAAAAAgAFANX/AAAAAAAAAgAGANP/AAAAAAAAAhA=")
 tile_set = SubResource("TileSet_pcysp")
 
 [node name="CaveBoundaryLayer" type="TileMapLayer" parent="Environment" unique_id=666870918]
@@ -619,7 +743,7 @@ position = Vector2(-7.5, 156)
 
 [node name="CollisionShape2D" parent="Environment/WaterDrips/DropletTargetZone/Area2D" parent_id_path=PackedInt32Array(1697301140, 223575787) index="0" unique_id=573649874]
 position = Vector2(17, 7)
-shape = SubResource("CapsuleShape2D_jijtd")
+shape = SubResource("CapsuleShape2D_s0kuw")
 
 [node name="CaveCeiling2" parent="Environment" unique_id=55630341 instance=ExtResource("10_lqdhn")]
 z_index = 8
@@ -650,6 +774,7 @@ position = Vector2(-408, -149)
 position = Vector2(-30, 272)
 
 [node name="CaveWallEnd" parent="Environment" unique_id=1396089730 instance=ExtResource("5_gjgc6")]
+process_mode = 4
 position = Vector2(211, -109)
 
 [node name="Interactables" type="Node" parent="Environment" unique_id=1149183502]
@@ -706,7 +831,7 @@ position = Vector2(1105, 97)
 visible = false
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/MineCartRegion/interactive_property/InteractionArea2D" index="0" unique_id=718742415]
-shape = SubResource("CapsuleShape2D_s0kuw")
+shape = SubResource("CapsuleShape2D_8bb11")
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/MineCartRegion/detectionArea2D" parent_id_path=PackedInt32Array(785202780, 942763582) index="0" unique_id=1628464791]
 rotation = -1.5707964
@@ -716,22 +841,22 @@ shape = SubResource("CapsuleShape2D_okbyl")
 position = Vector2(-541, -469)
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/WaterDropRegion/interactive_property/InteractionArea2D" parent_id_path=PackedInt32Array(2016435547, 1398313704, 64458683) index="0" unique_id=718742415]
-shape = SubResource("CapsuleShape2D_8bb11")
+shape = SubResource("CapsuleShape2D_hb8vy")
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/WaterDropRegion/detectionArea2D" parent_id_path=PackedInt32Array(2016435547, 942763582) index="0" unique_id=1628464791]
 scale = Vector2(5.075, 5.075)
-shape = SubResource("CircleShape2D_hb8vy")
+shape = SubResource("CircleShape2D_wpqw8")
 
 [node name="WaterDropHintRegion" parent="Environment/RegionTriggers" unique_id=335676702 instance=ExtResource("32_okbyl")]
 position = Vector2(-433, -28)
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/WaterDropHintRegion/interactive_property/InteractionArea2D" parent_id_path=PackedInt32Array(335676702, 1398313704, 64458683) index="0" unique_id=718742415]
-shape = SubResource("CapsuleShape2D_wpqw8")
+shape = SubResource("CapsuleShape2D_epgqu")
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/WaterDropHintRegion/detectionArea2D" parent_id_path=PackedInt32Array(335676702, 942763582) index="0" unique_id=1628464791]
 position = Vector2(-24, -106)
 scale = Vector2(5.075, 5.075)
-shape = SubResource("CircleShape2D_epgqu")
+shape = SubResource("CircleShape2D_rxjd0")
 
 [node name="WaterHintAudio2D" parent="Environment/RegionTriggers/WaterDropHintRegion" unique_id=97054023 instance=ExtResource("38_t2n44")]
 position = Vector2(-100, -339)
@@ -747,9 +872,22 @@ light_type = 2
 visible = false
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/SecretRockRegion/interactive_property/InteractionArea2D" index="0" unique_id=718742415]
-shape = SubResource("CapsuleShape2D_rxjd0")
+shape = SubResource("CapsuleShape2D_5au8b")
 
 [node name="CollisionShape2D" parent="Environment/RegionTriggers/SecretRockRegion/detectionArea2D" parent_id_path=PackedInt32Array(1144677952, 942763582) index="0" unique_id=1628464791]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_okbyl")
+
+[node name="MonsterRegionTemporary" parent="Environment/RegionTriggers" unique_id=40299121 instance=ExtResource("32_okbyl")]
+position = Vector2(212, -348)
+
+[node name="InteractionArea2D" parent="Environment/RegionTriggers/MonsterRegionTemporary/interactive_property" parent_id_path=PackedInt32Array(40299121, 1398313704) index="1" unique_id=64458683]
+visible = false
+
+[node name="CollisionShape2D" parent="Environment/RegionTriggers/MonsterRegionTemporary/interactive_property/InteractionArea2D" index="0" unique_id=718742415]
+shape = SubResource("CapsuleShape2D_1kwc2")
+
+[node name="CollisionShape2D" parent="Environment/RegionTriggers/MonsterRegionTemporary/detectionArea2D" parent_id_path=PackedInt32Array(40299121, 942763582) index="0" unique_id=1628464791]
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_okbyl")
 
@@ -764,12 +902,20 @@ visible = false
 position = Vector2(228, 596)
 texture = ExtResource("39_jijtd")
 
-[node name="MagicianShadow" parent="." unique_id=290648569 instance=ExtResource("40_jijtd")]
+[node name="QuestionMarkMonster" parent="Environment" unique_id=1512478301 instance=ExtResource("41_s0kuw")]
+position = Vector2(212, -348)
+
+[node name="MagicianShadow" parent="Environment" unique_id=290648569 instance=ExtResource("40_jijtd")]
 z_index = -1
 y_sort_enabled = true
 position = Vector2(276, 599)
 
+[node name="MonsterMarker2D" type="Marker2D" parent="Environment" unique_id=1078584074]
+position = Vector2(212, -348)
+gizmo_extents = 38.5
+
 [editable path="Environment/WaterDrips/DropletTargetZone"]
+[editable path="Environment/CaveWallEnd"]
 [editable path="Environment/RegionTriggers/MineCartRegion"]
 [editable path="Environment/RegionTriggers/MineCartRegion/interactive_property"]
 [editable path="Environment/RegionTriggers/MineCartRegion/detectionArea2D"]
@@ -782,3 +928,6 @@ position = Vector2(276, 599)
 [editable path="Environment/RegionTriggers/SecretRockRegion"]
 [editable path="Environment/RegionTriggers/SecretRockRegion/interactive_property"]
 [editable path="Environment/RegionTriggers/SecretRockRegion/detectionArea2D"]
+[editable path="Environment/RegionTriggers/MonsterRegionTemporary"]
+[editable path="Environment/RegionTriggers/MonsterRegionTemporary/interactive_property"]
+[editable path="Environment/RegionTriggers/MonsterRegionTemporary/detectionArea2D"]

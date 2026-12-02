@@ -1,0 +1,6 @@
+do GameManager.trigger_cutscene("MonsterRegionTemporary")
+- Approach.
+	You dare come near me?
+- Back off.
+	Oh, no you don't.
+do GameManager.trigger_cutscene("MonsterRegionTemporary2")
