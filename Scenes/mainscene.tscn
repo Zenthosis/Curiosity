@@ -241,7 +241,8 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1e-05),
 "update": 1,
-"values": [null]
+"values": [Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":false,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(1105, 97),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":null)
+]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -366,7 +367,8 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1e-05),
 "update": 1,
-"values": [null]
+"values": [Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(-551.5, -633),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":null)
+]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -534,10 +536,9 @@ volume_db = -80.0
 [node name="ObjectCam" type="Camera2D" parent="." unique_id=1710511851]
 zoom = Vector2(3.5, 3.5)
 
-[node name="TransitionCam" type="Camera2D" parent="." unique_id=1017544962 node_paths=PackedStringArray("target_object")]
+[node name="TransitionCam" type="Camera2D" parent="." unique_id=1017544962]
 zoom = Vector2(3.5, 3.5)
 script = ExtResource("12_1bo1k")
-target_object = NodePath("../Environment/WaterDrips")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1635593577]
 
@@ -559,7 +560,6 @@ grow_vertical = 1
 y_sort_enabled = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Environment" unique_id=1666463175]
-visible = false
 color = Color(0.11764706, 0.10980392, 0.16078432, 1)
 
 [node name="TileMaps" type="Node" parent="Environment" unique_id=1027983460]
@@ -571,7 +571,7 @@ tile_set = SubResource("TileSet_p00ao")
 
 [node name="CaveBodyLayer" type="TileMapLayer" parent="Environment" unique_id=1633179502]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAABAPr/AAAAAAAAAhAZAPn/AAAAAAAAAgDz/wQABAAAAAAAAQA4APj/AAAAAAAABADV/xYAAAAAAAAABAD5//f/AAAAAAAABAAuAPf/AAAAAAAABAAiAPf/AAAAAAAABAAEAOX/AAAAAAAAAQAXAOX/AAAAAAAAARAcAOf/AAAAAAAAARD+/+f/AAAAAAAAAQALAOT/AAAAAAAAAwAPAOT/AAAAAAAAAwD6/+n/AAAAAAAAAQAgAOr/AAAAAAAAARDm/xYABAAAAAAAAgABADMAAAAAAAAABAANADUAAAAAAAAABAAZADMAAAAAAAAABAAfABsAAAAAAAAAAgAcABoAAAAAAAAAAgAkABoAAAAAAAAAAgD5/yEAAAAAAAAAAgD9/x4AAAAAAAAAAgD5/ykAAAAAAAAAAgD6/zAAAAAAAAAAAgAhADIAAAAAAAAAAgAlAC0AAAAAAAAAAgAUABYABAAAAAAAAwALABUABAAAAAAAAwACABYABAAAAAAAAwAjAAYABAAAAAAABAAlAAYABAAAAAAABABAAAUABAAAAAAABABCAAUABAAAAAAABABEAAUABAAAAAAABABFAAUABAAAAAAABABFAAYABAAAAAAABQBHAAUABAAAAAAABABLAAEABAAAAAAAAwATAPn/AAAAAAAAARAGAPn/AAAAAAAAAQDr//z/AAAAAAAAAhDw//f/AAAAAAAABBAhAO3/AAAAAAAAAgAgAPH/AAAAAAAAAgD2/+z/AAAAAAAAAgD3//D/AAAAAAAAAgD6/+//AAAAAAAAAgD7/+3/AAAAAAAAAhDy/+P/AAAAAAAAAgDt/9n/AAAAAAAAAgDv/9//AAAAAAAAAgDQ/+r/AAAAAAAAAgDQ/9f/AAAAAAAAAgDP/9r/AAAAAAAAAgDW/9b/AAAAAAAAAgDd/9X/AAAAAAAAAgDl/9b/AAAAAAAAAgDZ/9b/AAAAAAAAAhDh/9b/AAAAAAAAAhDp/9b/AAAAAAAAAhDS/9b/AAAAAAAAAhDM/+f/AAAAAAAAAhDL/93/AAAAAAAAAhDn//X/AAAAAAAAAgDU/wEABAAAAAAAAgDe//n/AQAAAAAAAgDn//P/AAAAAAAABADV//r/AAAAAAAABAD7/xcAAAAAAAAABAA=")
+tile_map_data = PackedByteArray("AAABAPr/AAAAAAAAAhAZAPn/AAAAAAAAAgDz/wQABAAAAAAAAQD5//f/AAAAAAAABAAiAPf/AAAAAAAABAAEAOX/AAAAAAAAAQAXAOX/AAAAAAAAARAcAOf/AAAAAAAAARD+/+f/AAAAAAAAAQALAOT/AAAAAAAAAwAPAOT/AAAAAAAAAwD6/+n/AAAAAAAAAQAgAOr/AAAAAAAAARAjAAYABAAAAAAABAAlAAYABAAAAAAABAATAPn/AAAAAAAAARAGAPn/AAAAAAAAAQDr//z/AAAAAAAAAhDw//f/AAAAAAAABBAhAO3/AAAAAAAAAgAgAPH/AAAAAAAAAgD2/+z/AAAAAAAAAgD3//D/AAAAAAAAAgD6/+//AAAAAAAAAgD7/+3/AAAAAAAAAhDy/+P/AAAAAAAAAgDt/9n/AAAAAAAAAgDv/9//AAAAAAAAAgDQ/+r/AAAAAAAAAgDQ/9f/AAAAAAAAAgDP/9r/AAAAAAAAAgDW/9b/AAAAAAAAAgDd/9X/AAAAAAAAAgDl/9b/AAAAAAAAAgDZ/9b/AAAAAAAAAhDh/9b/AAAAAAAAAhDp/9b/AAAAAAAAAhDS/9b/AAAAAAAAAhDM/+f/AAAAAAAAAhDL/93/AAAAAAAAAhDn//X/AAAAAAAAAgDU/wEABAAAAAAAAgDe//n/AQAAAAAAAgDn//P/AAAAAAAABADV//r/AAAAAAAABAD5/yEAAAAAAAAAAgD5/ykAAAAAAAAAAgD6/zAAAAAAAAAAAgD7/xcAAAAAAAAABAD9/x4AAAAAAAAAAgABADMAAAAAAAAABAACABYABAAAAAAAAwALABUABAAAAAAAAwANADUAAAAAAAAABAAUABYABAAAAAAAAwAZADMAAAAAAAAABAAcABoAAAAAAAAAAgAfABsAAAAAAAAAAgAhADIAAAAAAAAAAgAkABoAAAAAAAAAAgAlAC0AAAAAAAAAAgDV/xYAAAAAAAAABADm/xYABAAAAAAAAgAuAPf/AAAAAAAABAA4APj/AAAAAAAABABAAAUABAAAAAAABABCAAUABAAAAAAABABEAAUABAAAAAAABABFAAUABAAAAAAABABFAAYABAAAAAAABQBHAAUABAAAAAAABABLAAEABAAAAAAAAwA=")
 tile_set = SubResource("TileSet_pcysp")
 
 [node name="CaveBoundaryLayer" type="TileMapLayer" parent="Environment" unique_id=666870918]
@@ -657,11 +657,6 @@ position = Vector2(211, -109)
 [node name="MinetrackHint" parent="Environment" unique_id=412037829 instance=ExtResource("29_xodc5")]
 position = Vector2(584, 105)
 
-[node name="PurpleLight" parent="Environment" unique_id=1637054650 instance=ExtResource("25_rgu87")]
-texture_filter = 1
-position = Vector2(230, 598)
-scale = Vector2(7.6, 7.6)
-
 [node name="SkeletonArm" type="Sprite2D" parent="Environment" unique_id=1766849095]
 position = Vector2(1212, 120)
 texture = ExtResource("29_qkhv8")
@@ -676,6 +671,10 @@ position = Vector2(-255, 163)
 [node name="SecretTorch" parent="Environment" unique_id=367821123 instance=ExtResource("15_tf7l5")]
 y_sort_enabled = true
 position = Vector2(230, 597)
+
+[node name="PurpleLight" parent="Environment/SecretTorch" unique_id=1637054650 instance=ExtResource("25_rgu87")]
+texture_filter = 1
+scale = Vector2(7.6, 7.6)
 
 [node name="TornLadder" parent="Environment" unique_id=316087085 instance=ExtResource("17_tf7l5")]
 position = Vector2(-476, 90)
@@ -766,6 +765,8 @@ position = Vector2(228, 596)
 texture = ExtResource("39_jijtd")
 
 [node name="MagicianShadow" parent="." unique_id=290648569 instance=ExtResource("40_jijtd")]
+z_index = -1
+y_sort_enabled = true
 position = Vector2(276, 599)
 
 [editable path="Environment/WaterDrips/DropletTargetZone"]

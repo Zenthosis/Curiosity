@@ -65,7 +65,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dyuhl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"interactcircle_idle",
 "speed": 7.0
 }, {
@@ -88,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_v5ewn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"interactcircle_in",
 "speed": 7.0
 }, {
@@ -111,7 +111,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6xikk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"interactcircle_out",
 "speed": 7.0
 }]
@@ -254,12 +254,10 @@ y_sort_enabled = true
 script = ExtResource("1_fog63")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1700470913]
-modulate = Color(18.892157, 18.892157, 18.892157, 1)
 y_sort_enabled = true
 material = SubResource("CanvasItemMaterial_yygdi")
 sprite_frames = SubResource("SpriteFrames_12wg7")
 animation = &"interactcircle_out"
-frame_progress = 0.70057577
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=569915466]
 libraries/ = SubResource("AnimationLibrary_v8bcc")
