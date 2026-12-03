@@ -24,10 +24,10 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		else:
 			anim_player.play("q_mark_facade_idle")
 	if anim_name == "q_mark_monster_formation":
-		starting_eye_sprite_2d.visible = false
-		eye_sprite_2d.visible = true
-		eyeball.process_mode = Node.PROCESS_MODE_INHERIT
-		eyeball.visible = true
+		#starting_eye_sprite_2d.visible = false
+		#eye_sprite_2d.visible = true
+		#eyeball.process_mode = Node.PROCESS_MODE_INHERIT
+		#eyeball.visible = true
 		await get_tree().create_timer(5).timeout
 		anim_player.play("blink")
 	if anim_name == "blink":

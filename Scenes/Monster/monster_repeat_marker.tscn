@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dlv7atv80owog"]
+
+[node name="MonsterRepeatMarker" type="Node2D" unique_id=1570116482]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1316247781]

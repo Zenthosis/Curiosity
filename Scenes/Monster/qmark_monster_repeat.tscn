@@ -1,0 +1,377 @@
+[gd_scene format=3 uid="uid://b5xq1j8jvh153"]
+
+[ext_resource type="Script" uid="uid://din1hd5p2e42i" path="res://Scenes/Monster/eye_repeat.gd" id="1_u6q2k"]
+[ext_resource type="PackedScene" uid="uid://dxaohken73d4m" path="res://Scenes/Commons/detection_area_2d.tscn" id="4_y8vn5"]
+[ext_resource type="Texture2D" uid="uid://ciugtnlxyptc0" path="res://Assets/Art/Interactables/qmark_blink-Sheet.png" id="5_sdbdl"]
+[ext_resource type="Texture2D" uid="uid://dygjjkdcqb42c" path="res://Assets/Art/Interactables/qmark_eyeball.png" id="6_q086s"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s0kuw"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mqn2"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aispw"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bqs2"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnwwe"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw117"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibguk"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiqa1"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6k6yv"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji0hu"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsj0y"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giq1p"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlcxf"]
+atlas = ExtResource("5_sdbdl")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6cama"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mqn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aispw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bqs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnwwe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw117")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibguk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiqa1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6k6yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji0hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsj0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_giq1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlcxf")
+}],
+"loop": 0,
+"name": &"blink",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiqa1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6k6yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji0hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsj0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_giq1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlcxf")
+}],
+"loop": 0,
+"name": &"fade_in",
+"speed": 4.0
+}]
+
+[sub_resource type="Animation" id="Animation_ocujj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyeSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fade_in"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jbwgs"]
+resource_name = "blink"
+length = 2.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeSprite2D:sprite_frames")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("SpriteFrames_6cama")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyeSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"blink"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EyeSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 8, 9, 10, 11]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Eyeball:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_y8vn5"]
+resource_name = "fade_in"
+length = 1.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fade_in"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyeSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0.8, 0),
+"update": 1,
+"values": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1e-05),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Eyeball:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0.8, 0),
+"update": 1,
+"values": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_emnin"]
+_data = {
+&"RESET": SubResource("Animation_ocujj"),
+&"blink": SubResource("Animation_jbwgs"),
+&"fade_in": SubResource("Animation_y8vn5")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6wgcw"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_3tkri"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.07450981)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lpffe"]
+gradient = SubResource("Gradient_3tkri")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1yobw"]
+lifetime_randomness = 0.68
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(15, 5, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 98, 0)
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_lpffe")
+turbulence_enabled = true
+turbulence_noise_strength = 1.3
+turbulence_noise_scale = 0.907
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8bb11"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7e5w2"]
+size = Vector2(42.75, 35.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7e5w2"]
+resource_local_to_scene = true
+radius = 32.55764
+
+[node name="MonsterRepeat" type="Node2D" unique_id=1512478301 groups=["eyes"]]
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+z_as_relative = false
+script = ExtResource("1_u6q2k")
+
+[node name="EyeSprite2D" type="AnimatedSprite2D" parent="." unique_id=1933989737]
+material = SubResource("CanvasItemMaterial_s0kuw")
+sprite_frames = SubResource("SpriteFrames_6cama")
+animation = &"fade_in"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=569915466]
+libraries/ = SubResource("AnimationLibrary_emnin")
+autoplay = &"RESET"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=675876583]
+material = SubResource("CanvasItemMaterial_6wgcw")
+rotation = 3.1415927
+amount = 2
+lifetime = 1.27
+speed_scale = 0.84
+explosiveness = 0.02
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_1yobw")
+
+[node name="Eyeball" type="Sprite2D" parent="." unique_id=176105112]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_8bb11")
+texture = ExtResource("6_q086s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=375989178]
+visible = false
+position = Vector2(3, -10)
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=881648051]
+position = Vector2(-3, 10)
+shape = SubResource("RectangleShape2D_7e5w2")
+
+[node name="detectionArea2D" parent="." unique_id=942763582 instance=ExtResource("4_y8vn5")]
+visible = false
+collision_mask = 1792
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" parent="detectionArea2D" index="0" unique_id=1628464791]
+shape = SubResource("CircleShape2D_7e5w2")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="detectionArea2D" to="." method="_on_detection_area_2d_area_entered"]
+
+[editable path="detectionArea2D"]

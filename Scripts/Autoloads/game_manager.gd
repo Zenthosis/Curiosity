@@ -119,7 +119,9 @@ func _dialogic_timeline_ender() -> void:
 		#change_boy_move_mode(false)
 		#print ("about to clear interprop")
 		await get_tree().create_timer(2.5).timeout
-		interact_object.get_node("interactive_property").queue_free()
+		var inter_prop: Node = interact_object.get_node("interactive_property") 
+		if inter_prop != null:
+			inter_prop.queue_free()
 		#print ("interprop cleared")
 
 #change_boy_input_mode(true)
