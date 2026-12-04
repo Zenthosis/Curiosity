@@ -40,7 +40,7 @@ func get_input():
 			velocity = direction * speed
 		
 		## Toggle in-hand item on/off
-		if Input.is_action_just_pressed("item_use") and current_in_hand != null:
+		if Input.is_action_just_pressed("item_use") and current_in_hand != null and current_in_hand.has_method("_on_in_hand_toggled"):
 			current_in_hand._on_in_hand_toggled()
 		
 		## Toggle in-hand item special function (Item script will check if it's on or off)
@@ -88,7 +88,7 @@ func _on_cutscene_movement(target_pos_received: Vector2):
 ## Toggles player's ability to give input
 func _can_input(inputabool: bool):
 		can_input = inputabool
-		if inputabool == false:
+		if inputabool == false and current_in_hand != null:
 			current_in_hand._on_in_hand_special(inputabool)
 		
 ## Toggles player character's ability to move (not input).

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5xq1j8jvh153"]
 
-[ext_resource type="Script" uid="uid://din1hd5p2e42i" path="res://Scenes/Monster/eye_repeat.gd" id="1_u6q2k"]
+[ext_resource type="Script" uid="uid://din1hd5p2e42i" path="res://Scripts/eye_repeat.gd" id="1_u6q2k"]
 [ext_resource type="PackedScene" uid="uid://dxaohken73d4m" path="res://Scenes/Commons/detection_area_2d.tscn" id="4_y8vn5"]
 [ext_resource type="Texture2D" uid="uid://ciugtnlxyptc0" path="res://Assets/Art/Interactables/qmark_blink-Sheet.png" id="5_sdbdl"]
 [ext_resource type="Texture2D" uid="uid://dygjjkdcqb42c" path="res://Assets/Art/Interactables/qmark_eyeball.png" id="6_q086s"]

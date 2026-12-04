@@ -554,6 +554,9 @@ radius = 72.02777
 radius = 0.9090909
 height = 22.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_6cama"]
+radius = 47.26521
+
 [node name="Boy" type="CharacterBody2D" unique_id=1335609776]
 light_mask = 3
 y_sort_enabled = true
@@ -632,3 +635,11 @@ shape = SubResource("CapsuleShape2D_2sglr")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1630091184]
 current = true
+
+[node name="CeilingFaderArea" type="Area2D" parent="." unique_id=674130323]
+position = Vector2(0, -30)
+collision_layer = 32768
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingFaderArea" unique_id=1329577662]
+shape = SubResource("CircleShape2D_6cama")
