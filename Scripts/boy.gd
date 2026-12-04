@@ -44,10 +44,15 @@ func get_input():
 			current_in_hand._on_in_hand_toggled()
 		
 		## Toggle in-hand item special function (Item script will check if it's on or off)
-		if Input.is_action_pressed("item_special") and current_in_hand != null:
-			current_in_hand._on_in_hand_special(true)
-		if Input.is_action_just_released("item_special") and current_in_hand != null:
-			current_in_hand._on_in_hand_special(false)
+		if current_in_hand != null:
+			if Input.is_action_pressed("item_special"):
+				current_in_hand._on_in_hand_special(true)
+			if Input.is_action_just_released("item_special"):
+				current_in_hand._on_in_hand_special(false)
+		#if Input.is_action_pressed("item_special") and current_in_hand != null:
+			#current_in_hand._on_in_hand_special(true)
+		#if Input.is_action_just_released("item_special") and current_in_hand != null:
+			#current_in_hand._on_in_hand_special(false)
 	
 		## Interact with object
 		if can_interact == true and Input.is_action_just_pressed("interact"):
@@ -83,7 +88,9 @@ func _on_cutscene_movement(target_pos_received: Vector2):
 ## Toggles player's ability to give input
 func _can_input(inputabool: bool):
 		can_input = inputabool
-
+		if inputabool == false:
+			current_in_hand._on_in_hand_special(inputabool)
+		
 ## Toggles player character's ability to move (not input).
 ## Character can still be moved (e.g. cutscene) if can_move is true even if can_input is false.
 func _can_move(movabool: bool):

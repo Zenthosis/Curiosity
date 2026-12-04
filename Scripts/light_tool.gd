@@ -48,7 +48,7 @@ func _process(_delta: float) -> void:
 		
 	if light_on == true:
 		if special_active == true:
-			special_target = get_global_mouse_position()
-			light_sprite.look_at(special_target)
-			light_sprite.rotation_degrees += 180
+				special_target = get_global_mouse_position()
+				light_sprite.look_at(special_target)
+				light_sprite.rotation_degrees += 180
 		

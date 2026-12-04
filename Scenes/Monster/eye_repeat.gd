@@ -14,7 +14,7 @@ func _process(_delta) -> void:
 	eyeball.position = Vector2(dir.x * max_x_dist, dir.y * max_y_dist)
 
 func _on_detection_area_2d_area_entered(_area: Area2D) -> void:
-	detection_area_2d.monitoring = false
+	detection_area_2d.set_deferred("monitoring", false)
 	#detection_area_2d.call_deferred("queue_free")
 	detection_area_2d.queue_free()
 	anim_player.play("fade_in")

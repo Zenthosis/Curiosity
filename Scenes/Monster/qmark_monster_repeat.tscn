@@ -319,7 +319,7 @@ light_mode = 1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7e5w2"]
 size = Vector2(42.75, 35.5)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7e5w2"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_y8vn5"]
 resource_local_to_scene = true
 radius = 32.55764
 
@@ -369,7 +369,7 @@ monitoring = true
 monitorable = false
 
 [node name="CollisionShape2D" parent="detectionArea2D" index="0" unique_id=1628464791]
-shape = SubResource("CircleShape2D_7e5w2")
+shape = SubResource("CircleShape2D_y8vn5")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="detectionArea2D" to="." method="_on_detection_area_2d_area_entered"]
