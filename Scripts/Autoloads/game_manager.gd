@@ -47,6 +47,9 @@ func _ready() -> void:
 	for interactive in get_tree().get_nodes_in_group("interactives"):
 		connect_interactive(interactive)
 	
+	for layer in get_tree().get_nodes_in_group("ceiling_layers"):
+		layer.visible = true
+	
 	#INTRO CUTSCENE
 	_fast_forward(true)        
 	trigger_cutscene("Intro1")
